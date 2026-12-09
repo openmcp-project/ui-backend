@@ -186,6 +186,8 @@ func (HttpKube) RequestApiServerRaw(request Request, config KubeConfig) (*http.R
 			}
 		}
 	}
+	// Browser session cookies must never reach a Kubernetes API server.
+	req.Header.Del("Cookie")
 
 	if user.User.Token != "" {
 		req.Header.Set("Authorization", fmt.Sprintf("Bearer %s", user.User.Token))

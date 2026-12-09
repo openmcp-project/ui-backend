@@ -10,7 +10,6 @@ import (
 	"net/url"
 	"strconv"
 
-	"github.com/openmcp-project/ui-backend/internal/utils"
 	"github.com/openmcp-project/ui-backend/pkg/k8s"
 	"github.com/openmcp-project/ui-backend/pkg/openmcp"
 )
@@ -40,6 +39,7 @@ var prohibitedRequestHeaders = []string{
 	mcpVersionHeader,
 	mcpIdpHeader,
 	authorizationHeader,
+	"Cookie",
 	"User-Agent",
 	"Host",
 	// HTTP hop-by-hop headers that should not be forwarded to downstream services
@@ -95,7 +95,7 @@ func mainHandler(s *shared, req *http.Request, res *response) (*response, *HttpE
 		Headers: data.Headers,
 	}
 
-	crateKubeconfig, ok := utils.GetCrateKubeconfig()
+	crateKubeconfig, ok := s.getCrateKubeconfig()
 	if !ok {
 		slog.Error("failed to get crate kubeconfig")
 		return nil, NewInternalServerError("failed to get crate kubeconfig")
@@ -192,7 +192,7 @@ func extractRequestData(r *http.Request) (ExtractedRequestData, error) {
 		McpIdp:                          r.Header.Get(mcpIdpHeader),
 	}
 
-	rd.Headers = r.Header
+	rd.Headers = r.Header.Clone()
 
 	if cc := r.Header.Get(useCrateClusterHeader); cc != "" {
 		useCrateCluster, err := strconv.ParseBool(r.Header.Get(useCrateClusterHeader))
