@@ -7,7 +7,6 @@ import (
 	"log/slog"
 	"net/http"
 
-	"github.com/openmcp-project/ui-backend/internal/utils"
 	"github.com/openmcp-project/ui-backend/pkg/k8s"
 	"github.com/openmcp-project/ui-backend/pkg/openmcp"
 )
@@ -39,7 +38,7 @@ func _categoryHandler(s *shared, req *http.Request, res *response) (*response, *
 
 	DeleteMultiple(data.Headers, prohibitedRequestHeaders)
 
-	crateKubeconfig, ok := utils.GetCrateKubeconfig()
+	crateKubeconfig, ok := s.getCrateKubeconfig()
 	if !ok {
 		slog.Error("failed to get crate kubeconfig")
 		return nil, NewInternalServerError("failed to get crate kubeconfig")

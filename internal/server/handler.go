@@ -19,9 +19,10 @@ type JQConfig struct {
 }
 
 type shared struct {
-	crateKube      k8s.Kube
-	downstreamKube k8s.Kube
-	jqConfig       JQConfig
+	crateKube          k8s.Kube
+	downstreamKube     k8s.Kube
+	getCrateKubeconfig func() (k8s.KubeConfig, bool)
+	jqConfig           JQConfig
 }
 
 type handler func(shared *shared, req *http.Request, res *response) (*response, *HttpError)
