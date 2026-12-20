@@ -4,7 +4,7 @@ go 1.27.1
 
 require (
 	github.com/fsnotify/fsnotify v1.10.1
-	github.com/itchyny/gojq v0.12.20
+	github.com/itchyny/gojq v0.12.21
 	github.com/patrickmn/go-cache v2.1.0+incompatible
 	gopkg.in/yaml.v3 v3.0.1
 	k8s.io/api v0.37.3
